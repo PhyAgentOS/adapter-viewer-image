@@ -1,10 +1,37 @@
-[English](README.md) | [中文](README_zh.md)
-
-Patch `2.1.4` includes the current locked Quinn dependency fixes (`quinn-proto 0.11.19`, `quinn-udp 0.5.16`). This remains a Forge 2.x / Dora 1.x release. Forge 2.x is a **BREAKING CHANGE** from 1.x; align Forge libraries, nodes and Dora before connecting nodes.
+# Image Viewer
 
 [English](README.md) | [简体中文](README_zh.md)
 
-# Image Viewer
+Patch `2.1.4` includes the current locked Quinn dependency fixes (`quinn-proto 0.11.19`, `quinn-udp 0.5.16`). This remains a Forge 2.x / Dora 1.x release. Forge 2.x is a **BREAKING CHANGE** from 1.x; align Forge libraries, nodes and Dora before connecting nodes.
+
+## Node interfaces and wiring
+
+Display raw or compressed images from configured Dora inputs in a local viewer. Match each input ID to a stream in the dataflow.
+
+| Entry point | Inputs | Outputs | Typical upstream | Typical downstream |
+| --- | --- | --- | --- | --- |
+| `image_viewer` | `image` (example) | — | sensor / simulator | display |
+
+Declared commands · [Cargo.toml](Cargo.toml) (`image_viewer`)
+
+Port definitions · [config.rs](src/config.rs) · [main.rs](src/main.rs)
+
+Example connections
+
+- [examples/dora_image_stream/dataflow.yaml](examples/dora_image_stream/dataflow.yaml) — `camera/image` → `image_viewer/image`
+
+### Endpoints and Tool bindings
+
+This node has no Forge ToolEndpoint registration. Its Dora ports are the integration surface.
+
+### Version lines
+
+| Branch | Runtime family | Source for this line |
+| --- | --- | --- |
+| `master` | Forge 2.x | [Cargo.toml](Cargo.toml) · [interface](src/main.rs) |
+| `stable/1.x` | Forge 1.x | [Cargo.toml](https://github.com/PhyAgentOS/adapter-viewer-image/blob/be6484de7a63b336e0490b5363eca918860265c1/Cargo.toml) · [interface](https://github.com/PhyAgentOS/adapter-viewer-image/blob/be6484de7a63b336e0490b5363eca918860265c1/src/main.rs) |
+
+The default branch includes the Forge 2 image-chain fixture and its input buffer handling.
 
 ## BREAKING CHANGE: Forge 2.x / Dora 1.x migration
 

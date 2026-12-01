@@ -1,10 +1,37 @@
-[English](README.md) | 中文
-
-补丁版 `2.1.4` 包含当前锁定的 Quinn 依赖修复（`quinn-proto 0.11.19`、`quinn-udp 0.5.16`）。 本版仍对应 Forge 2.x / Dora 1.x。相对 1.x，Forge 2.x 属于 **BREAKING CHANGE**；对接节点前须对齐 Forge 库、节点及 Dora 版本。
+# Image Viewer
 
 [English](README.md) | [简体中文](README_zh.md)
 
-# Image Viewer
+补丁版 `2.1.4` 包含当前锁定的 Quinn 依赖修复（`quinn-proto 0.11.19`、`quinn-udp 0.5.16`）。 本版仍对应 Forge 2.x / Dora 1.x。相对 1.x，Forge 2.x 属于 **BREAKING CHANGE**；对接节点前须对齐 Forge 库、节点及 Dora 版本。
+
+## 节点接口与接线
+
+将配置的 Dora 图像输入显示在本地窗口，支持原始图像和压缩图像。接线时将输入名与 dataflow 中的图像流对应起来。
+
+| 运行入口 | 输入 | 输出 | 常见上游类型 | 常见下游类型 |
+| --- | --- | --- | --- | --- |
+| `image_viewer` | `image` (示例) | — | 传感器 / 仿真器 | 本地窗口 |
+
+命令定义 · [Cargo.toml](Cargo.toml) (`image_viewer`)
+
+端口定义 · [config.rs](src/config.rs) · [main.rs](src/main.rs)
+
+示例接线
+
+- [examples/dora_image_stream/dataflow.yaml](examples/dora_image_stream/dataflow.yaml) — `camera/image` → `image_viewer/image`
+
+### Endpoint 注册与 Tool 映射
+
+本仓节点通过 Dora 端口接入，未注册 Forge ToolEndpoint。
+
+### 版本适用范围
+
+| 分支 | 运行环境 | 对应版本源码 |
+| --- | --- | --- |
+| `master` | Forge 2.x | [Cargo.toml](Cargo.toml) · [接口实现](src/main.rs) |
+| `stable/1.x` | Forge 1.x | [Cargo.toml](https://github.com/PhyAgentOS/adapter-viewer-image/blob/be6484de7a63b336e0490b5363eca918860265c1/Cargo.toml) · [接口实现](https://github.com/PhyAgentOS/adapter-viewer-image/blob/be6484de7a63b336e0490b5363eca918860265c1/src/main.rs) |
+
+默认分支增加了 Forge 2 图像链示例与对应的输入缓冲处理。
 
 ## BREAKING CHANGE：Forge 2.x / Dora 1.x 迁移
 
